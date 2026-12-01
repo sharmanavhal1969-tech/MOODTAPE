@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moodtape: playlists for how you feel</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8ecf7;--fg:#12141c;--mu:#4a5066;--g1:rgba(255,255,255,.7);--g2:rgba(255,255,255,.25);--st:rgba(255,255,255,.85);--sh:rgba(40,50,100,.22);--hi:#fff;--op:.65;--c1:#ffb62e;--c2:#ff5d8f;--c3:#ffe14d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080912;--fg:#f5f6fb;--mu:#b0b6ca;--g1:rgba(255,255,255,.2);--g2:rgba(255,255,255,.05);--st:rgba(255,255,255,.3);--sh:rgba(0,0,0,.5);--hi:rgba(255,255,255,.6);--op:.85}}
+:root[data-theme="dark"]{--bg:#080912;--fg:#f5f6fb;--mu:#b0b6ca;--g1:rgba(255,255,255,.2);--g2:rgba(255,255,255,.05);--st:rgba(255,255,255,.3);--sh:rgba(0,0,0,.5);--hi:rgba(255,255,255,.6);--op:.85}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bl{position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:var(--op);transition:background-color 1.2s;animation:fl 22s ease-in-out infinite alternate}
+.b1{width:48vmax;height:48vmax;left:-14vmax;top:-12vmax;background-color:var(--c1)}
+.b2{width:42vmax;height:42vmax;right:-12vmax;top:18vh;background-color:var(--c2);animation-delay:-7s}
+.b3{width:46vmax;height:46vmax;left:18vw;bottom:-22vmax;background-color:var(--c3);animation-delay:-13s}
+@keyframes fl{to{transform:translate(7vmax,-5vmax) scale(1.18)}}
+.gl{position:relative;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--st);border-radius:28px;box-shadow:inset 0 1.5px 0 var(--hi),inset 0 -1px 1px rgba(255,255,255,.14),0 16px 44px var(--sh)}
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 55% at 15% -8%,rgba(255,255,255,.4),transparent 62%)}
+.gl>*{position:relative}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;padding:24px 0 8px}
+.dt{display:inline-block;padding:6px 16px;border-radius:99px;font-size:13px;color:var(--mu)}
+h1{font-size:clamp(36px,7.4vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:18px 0 12px}
+.sub{color:var(--mu);max-width:500px;margin:0 auto 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.chip{cursor:pointer;border-radius:99px;padding:12px 22px;font-family:inherit;font-size:15px;font-weight:600;color:var(--fg);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.chip:hover{transform:translateY(-2px) scale(1.05)}
+.chip.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.chip:focus-visible,.lk:focus-visible,.sur:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.rv{animation:rv .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rv{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 6px 4px}
+h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.025em}
+h3{font-size:20px;letter-spacing:-.01em;margin:30px 6px 12px}
+.mu{color:var(--mu);font-size:14px}
+.sur{cursor:pointer;border-radius:99px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pl,.ar{padding:18px}
+.cv{width:100%;aspect-ratio:16/9;border-radius:20px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 22px var(--sh);margin-bottom:14px}
+h4{font-size:18px;letter-spacing:-.01em}
+.ls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lk{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--fg);text-decoration:none;background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--st);box-shadow:inset 0 1px 0 var(--hi);transition:transform .25s}
+.lk:hover{transform:translateY(-2px)}
+.lk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--d);box-shadow:0 0 8px var(--d)}
+.ar{display:flex;gap:14px}
+.av{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.3);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin-top:8px}
+dt{color:var(--mu)}
+dd{font-weight:600}
+.bd{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:12px;font-size:12px;font-weight:700;background:rgba(255,255,255,.28);border:1px solid var(--st)}
+footer{text-align:center;color:var(--mu);font-size:13px;margin-top:38px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+<main>
+<header>
+<span class="gl dt" id="dt"></span>
+<h1>How are you feeling today?</h1>
+<p class="sub">Pick a mood. Get playlists to open in Spotify, YouTube Music or Apple Music, and meet the artists behind them.</p>
+<div class="chips" id="chips" role="group" aria-label="Choose a mood"></div>
+</header>
+<section id="out" aria-live="polite"></section>
+<footer>Playlist buttons open a search on each music app.</footer>
+</main>
+<script>
+// Mood: [emoji, name, tagline, [3 glow colours], playlists, artists]
+// Playlist: [name, description, optional {s:"spotify url", y:"yt music url", a:"apple music url"}] – add the object to link an exact playlist.
+// Artist: [name, born "YYYY-MM-DD" (or formed "YYYY"), origin, genre, known for]
+const M={
+happy:["😊","Happy","Sunshine for your headphones.",["#ffb62e","#ff5d8f","#ffe14d"],
+[["Happy Hits","Feel-good chart toppers"],["Mood Booster","Instant energy lift"],["Good Vibes","Easy, sunny pop"]],
+[["Pharrell Williams","1973-04-05","Virginia Beach, USA","Pop / R&amp;B","“Happy”"],["Diljit Dosanjh","1984-01-06","Punjab, India","Punjabi pop","“Born to Shine”"],["Dua Lipa","1995-08-22","London, UK","Dance-pop","“Levitating”"]]],
+chill:["🌊","Chill","Slow down. Breathe out.",["#38bdf8","#7c6cff","#2ee6a6"],
+[["Chill Hits","Laid-back favourites"],["Lofi Beats","Soft beats to unwind"],["Acoustic Chill","Warm, stripped-back songs"]],
+[["Billie Eilish","2001-12-18","Los Angeles, USA","Alt-pop","“Ocean Eyes”"],["Arijit Singh","1987-04-25","West Bengal, India","Bollywood","“Tum Hi Ho”"],["Lana Del Rey","1985-06-21","New York, USA","Dream pop","“Summertime Sadness”"]]],
+focus:["🎯","Focus","Quiet the noise. Do the work.",["#3b82f6","#06b6a4","#8b5cf6"],
+[["Deep Focus","Ambient, no distractions"],["Peaceful Piano","Calm keys for long sessions"],["Instrumental Study","Wordless and steady"]],
+[["Ludovico Einaudi","1955-11-23","Turin, Italy","Neoclassical","“Nuvole Bianche”"],["Hans Zimmer","1957-09-12","Frankfurt, Germany","Film scores","“Time”"],["A. R. Rahman","1967-01-06","Chennai, India","Film / fusion","“Jai Ho”"]]],
+sad:["🌧️","Sad","It’s okay to feel it out loud.",["#5b7cfa","#7a5af8","#3b6ea5"],
+[["Sad Songs","For the heavy days"],["Sad Hindi Songs","Dard-e-dil, in Hindi"],["Heartbreak Pop","Songs for after the goodbye"]],
+[["Adele","1988-05-05","London, UK","Soul / pop","“Someone Like You”"],["Atif Aslam","1983-03-12","Wazirabad, Pakistan","Pop / Bollywood","“Woh Lamhe”"],["Lewis Capaldi","1996-10-07","Scotland, UK","Pop","“Someone You Loved”"]]],
+workout:["🔥","Workout","Turn it up. Go again.",["#ff3b30","#ff9500","#ff2d78"],
+[["Beast Mode","Heavy, high-adrenaline"],["Workout Hits","Cardio-ready bangers"],["Gym Hindi","Desi pump-up tracks"]],
+[["Eminem","1972-10-17","Missouri, USA","Hip-hop","“Lose Yourself”"],["Badshah","1985-11-19","Delhi, India","Hip-hop / pop","“Genda Phool”"],["Linkin Park","1996","California, USA","Rock","“Numb”"]]],
+romantic:["💖","Romantic","For hearts that skipped a beat.",["#ff5fa2","#ff8fab","#c77dff"],
+[["Love Songs","Timeless and tender"],["Romantic Hindi","Ishq, in every note"],["Date Night","Candlelight and slow dance"]],
+[["Ed Sheeran","1991-02-17","Halifax, England","Pop","“Perfect”"],["Shreya Ghoshal","1984-03-12","West Bengal, India","Playback","“Sun Raha Hai Na Tu”"],["Bruno Mars","1985-10-08","Honolulu, USA","Pop / soul","“Just the Way You Are”"]]]};
+const $=s=>document.querySelector(s),now=new Date(),tod=new Date(now.getFullYear(),now.getMonth(),now.getDate()),root=document.documentElement;
+const P=s=>{const[a,b,c]=s.split("-");return new Date(+a,(b||1)-1,+c||1)};
+const F=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+const L=p=>{const q=encodeURIComponent(p[0]),o=p[2]||{};
+return[["Spotify","#1ed760",o.s||`https://open.spotify.com/search/${q}/playlists`],["YT Music","#ff3b30",o.y||`https://music.youtube.com/search?q=${q}%20playlist`],["Apple Music","#fa57c1",o.a||`https://music.apple.com/search?term=${q}`]]};
+const art=a=>{const[n,d,o,g,s]=a,t=P(d),grp=d.length==4;let yrs=tod.getFullYear()-t.getFullYear(),bd="";
+if(!grp){const b=new Date(tod.getFullYear(),t.getMonth(),t.getDate());if(tod<b)yrs--;
+const nx=b<tod?new Date(tod.getFullYear()+1,t.getMonth(),t.getDate()):b,days=Math.round((nx-tod)/864e5);
+bd=`<span class="bd">🎂 ${days?`Birthday in ${days} day${days>1?"s":""}`:"Birthday today"}</span>`}
+return`<article class="gl ar"><div class="av">${n.split(" ").slice(0,2).map(w=>w[0]).join("")}</div><div><h4>${n}</h4><p class="mu">${g}</p><dl><dt>${grp?"Formed":"Born"}</dt><dd>${grp?t.getFullYear():F(t)}</dd><dt>${grp?"Active for":"Age"}</dt><dd>${yrs} years</dd><dt>From</dt><dd>${o}</dd><dt>Known for</dt><dd>${s}</dd></dl>${bd}</div></article>`};
+function show(k){const[e,n,t,c,pl,ar]=M[k];c.forEach((x,i)=>root.style.setProperty("--c"+(i+1),x));
+document.querySelectorAll(".chip").forEach(b=>{const on=b.dataset.k==k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+$("#out").innerHTML=`<div class="rv"><div class="hd"><div><h2>${e} ${n}</h2><p class="mu">${t}</p></div><button class="gl sur" id="sur">🎲 Surprise me</button></div>
+<h3>Playlists</h3><div class="grid">${pl.map(p=>`<article class="gl pl"><div class="cv">${e}</div><h4>${p[0]}</h4><p class="mu">${p[1]}</p><div class="ls">${L(p).map(l=>`<a class="lk" style="--d:${l[1]}" href="${l[2]}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join("")}</div></article>`).join("")}</div>
+<h3>Artists behind the mood</h3><div class="grid">${ar.map(art).join("")}</div></div>`;
+$("#sur").onclick=()=>{const o=Object.keys(M).filter(x=>x!=k);show(o[Math.random()*o.length|0])}}
+$("#chips").innerHTML=Object.keys(M).map(k=>`<button class="gl chip" data-k="${k}" aria-pressed="false">${M[k][0]} ${M[k][1]}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(b)show(b.dataset.k)};
+$("#dt").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+show("happy");
+</script>
+</body>
+</html>
